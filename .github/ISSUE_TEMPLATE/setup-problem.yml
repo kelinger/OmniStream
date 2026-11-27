@@ -1,0 +1,61 @@
+name: Setup or runtime problem
+description: Something isn't working on your OmniStream server
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Most problems are covered in the [Troubleshooting / FAQ](https://github.com/kelinger/OmniStream#troubleshooting--faq) section of the README. Please check it first.
+  - type: input
+    id: os
+    attributes:
+      label: OS and version
+      description: For example, Debian 12. Ubuntu and Debian 13 aren't supported yet.
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install?
+      options:
+        - Fresh install
+        - Upgrade of an existing OmniStream install
+        - Converted from Gooby
+    validations:
+      required: true
+  - type: input
+    id: remote
+    attributes:
+      label: Storage
+      description: Your rclone remote type (Google Drive, Dropbox, SMB, local disk...) or NFS
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you expected, what you saw instead, and any changes you made to the stock setup
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Output of `omni status`
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output of `omni logs omnimount`
+      description: Run it, wait a few seconds, press Ctrl+C, and paste what it printed. Remove any passwords or keys first.
+      render: shell
+    validations:
+      required: true
+  - type: checkboxes
+    id: faq
+    attributes:
+      label: Checks
+      options:
+        - label: I read the Troubleshooting / FAQ section of the README
+          required: true
